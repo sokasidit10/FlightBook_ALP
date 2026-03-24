@@ -13,6 +13,73 @@
     </edmx:Reference>
     <edmx:DataServices>
         <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+
+            <Annotations Target="Z_QUERY_FLIGHT_ALP_CDS.ZQUERYFLIGHTALPType">
+
+        <!-- Visual Filter Chart 1: Bookings by Year (DONUT) -->
+        <Annotation Term="UI.PresentationVariant" Qualifier="FilterByYear">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="Text" String="Bookings by Year"/>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.Chart#FilterChartYear</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.Chart" Qualifier="FilterChartYear">
+          <Record Type="UI.ChartDefinitionType">
+            <PropertyValue Property="ChartType" EnumMember="UI.ChartType/Donut"/>
+            <PropertyValue Property="Title" String="Bookings by Year"/>
+            <PropertyValue Property="Dimensions">
+              <Collection>
+                <PropertyPath>CalendarYear</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="DimensionAttributes">
+              <Collection>
+                <Record Type="UI.ChartDimensionAttributeType">
+                  <PropertyValue Property="Dimension" PropertyPath="CalendarYear"/>
+                  <PropertyValue Property="Role" EnumMember="UI.ChartDimensionRoleType/Category"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Measures">
+              <Collection>
+                <PropertyPath>TotalOfBookings</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="MeasureAttributes">
+              <Collection>
+                <Record Type="UI.ChartMeasureAttributeType">
+                  <PropertyValue Property="Measure" PropertyPath="TotalOfBookings"/>
+                  <PropertyValue Property="Role" EnumMember="UI.ChartMeasureRoleType/Axis1"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+
+      </Annotations>
+
+      <!-- Link CalendarYear field → FilterByYear visual filter chart -->
+      <Annotations Target="Z_QUERY_FLIGHT_ALP_CDS.ZQUERYFLIGHTALPType/CalendarYear">
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="CollectionPath" String="ZQUERYFLIGHTALP"/>
+             <PropertyValue Property="PresentationVariantQualifier" String="FilterByYear"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CalendarYear"/>
+                  <PropertyValue Property="ValueListProperty" String="CalendarYear"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
         </Schema>
     </edmx:DataServices>
 </edmx:Edmx>

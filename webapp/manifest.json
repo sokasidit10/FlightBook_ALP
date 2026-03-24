@@ -1,5 +1,5 @@
 {
-  "_version": "1.60.0",
+  "_version": "1.58.0",
   "sap.app": {
     "id": "flightbookalp",
     "type": "application",
@@ -128,12 +128,12 @@
           "settings": {
             "condensedTableLayout": true,
             "showGoButtonOnFilterBar": true,
-            "tableType": "AnalyticalTable",
-            "qualifier": "KPIWeightByCountry",
+            "qualifier": "Default",
             "autoHide": true,
             "smartVariantManagement": false,
             "tableSettings": {
-              "multiSelect": true
+              "multiSelect": true,
+              "type": "AnalyticalTable"
             },
             "keyPerformanceIndicators": {}
           }
