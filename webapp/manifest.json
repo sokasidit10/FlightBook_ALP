@@ -128,12 +128,13 @@
           "settings": {
             "condensedTableLayout": true,
             "showGoButtonOnFilterBar": true,
+            "tableType": "AnalyticalTable",
             "qualifier": "Default",
             "autoHide": true,
             "smartVariantManagement": false,
             "tableSettings": {
-              "multiSelect": true,
-              "type": "AnalyticalTable"
+              "multiSelect": true
+              
             },
             "keyPerformanceIndicators": {}
           }

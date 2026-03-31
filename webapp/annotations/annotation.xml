@@ -17,9 +17,9 @@
             <Annotations Target="Z_QUERY_FLIGHT_ALP_CDS.ZQUERYFLIGHTALPType">
 
         <!-- Visual Filter Chart 1: Bookings by Year (DONUT) -->
-        <Annotation Term="UI.PresentationVariant" Qualifier="FilterByYear">
+        <Annotation Term="UI.PresentationVariant" Qualifier="FilterBookingsByYear">
           <Record Type="UI.PresentationVariantType">
-            <PropertyValue Property="Text" String="Bookings by Year"/>
+            <PropertyValue Property="Text" String="Bookings by daay"/>
             <PropertyValue Property="Visualizations">
               <Collection>
                 <AnnotationPath>@UI.Chart#FilterChartYear</AnnotationPath>
@@ -31,7 +31,7 @@
         <Annotation Term="UI.Chart" Qualifier="FilterChartYear">
           <Record Type="UI.ChartDefinitionType">
             <PropertyValue Property="ChartType" EnumMember="UI.ChartType/Donut"/>
-            <PropertyValue Property="Title" String="Bookings by Year"/>
+            <PropertyValue Property="Title" String="Bookings by Dayy"/>
             <PropertyValue Property="Dimensions">
               <Collection>
                 <PropertyPath>CalendarYear</PropertyPath>
@@ -68,7 +68,7 @@
         <Annotation Term="Common.ValueList">
           <Record Type="Common.ValueListType">
             <PropertyValue Property="CollectionPath" String="ZQUERYFLIGHTALP"/>
-             <PropertyValue Property="PresentationVariantQualifier" String="FilterByYear"/>
+             <PropertyValue Property="PresentationVariantQualifier" String="FilterBookingsByYear"/>
             <PropertyValue Property="Parameters">
               <Collection>
                 <Record Type="Common.ValueListParameterInOut">
